@@ -38,6 +38,7 @@
         <nav aria-label="Page">
           <a href="#gui">GUI</a>
           <a href="#features">Features</a>
+          <a href="#featured">Featured</a>
           <a href="#examples">Examples</a>
           <a href="#whats-new">What's new</a>
           <a href="#install">Install</a>
@@ -67,9 +68,9 @@
         do not have to know about each other.
       </p>
       <p>
-        The current release is v0.3.4. Run <code>pipe --gui</code> from the
+        The current release is v0.4.0. Run <code>pipe --gui</code> from the
         unpacked download to open the native GUI. See
-        <a href="#whats-new">What's new in v0.3.4</a>.
+        <a href="#whats-new">What's new in v0.4.0</a>.
       </p>
 
       <section id="gui" aria-labelledby="gui-heading">
@@ -215,7 +216,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
         </div>
         <p>
           The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
           has a tutorial, walkthroughs, and a reference.
         </p>
       </section>
@@ -334,6 +335,67 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
             pipeline, and the specification that was running.
           </li>
         </ul>
+      </section>
+
+      <section id="featured" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured example</h2>
+        <p>
+          Wikipedia publishes a table of U.S. states and territories by
+          population. This pipeline fetches that page, turns the first
+          table into one record per row, and lines up the ten largest
+          states. It uses the <code>http</code> stage and the new
+          <code>htmltable</code> stage. This pipeline needs v0.4.0 or
+          later. The full walkthrough is in the
+          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.4.0/examples/wikipedia-population">wikipedia-population</a>
+          example.
+        </p>
+
+        <figure class="example" id="wikipedia-population">
+          <figcaption>
+            Pulling an HTML table from Wikipedia and reshaping it
+          </figcaption>
+          <p class="example-note">
+            On Windows, from the folder that contains
+            <code>pipe.exe</code>, this is one double-quoted line in
+            Command Prompt. The numbers below are from 30 November 2026.
+            Wikipedia updates the table, so a later run can print
+            different counts.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: Wikipedia population table"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">pipe "http get https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population lines | htmltable | zone 1.1 verify /0123456789/ | take 10 | spec fieldseparator tab field 1 1.4 right field 2 strip 7 field 3 23.12 right field 4 37.12 right field 5 50.5 right | preface strliteral /Rank  State              2025 est.   2020 census Seats/ | console"</span></code></pre>
+            <pre class="term-out term-tabular"><code>Rank  State              2025 est.   2020 census Seats
+   1  California        39,355,309    39,538,223    52
+   2  Texas             31,709,821    29,145,505    38
+   3  Florida           23,462,518    21,538,187    28
+   4  New York          20,002,427    20,201,249    26
+   5  Pennsylvania      13,059,432    13,002,700    17
+   6  Illinois          12,719,141    12,812,508    17
+   7  Ohio              11,900,510    11,799,448    15
+   8  Georgia           11,302,748    10,711,908    14
+   9  North Carolina    11,197,968    10,439,388    14
+  10  Michigan          10,127,884    10,077,331    13</code></pre>
+          </div>
+          <p class="example-note">
+            A short walk through the stages:
+            <code>http get</code> fetches the page.
+            <code>htmltable</code> reads the first table on the page and
+            writes one record per row with a tab between cells, with the
+            tags removed and characters like <code>&amp;amp;</code> turned
+            back into text. <code>zone 1.1 verify</code> keeps the rows
+            whose rank is a number, which are the 50 states.
+            <code>take 10</code> keeps the top ten.
+            <code>spec</code> lines up the columns.
+            <code>preface</code> adds the heading.
+          </p>
+        </figure>
       </section>
 
       <section id="examples" aria-labelledby="examples-heading">
@@ -563,15 +625,35 @@ for rec in p.records():
       </section>
 
       <section id="whats-new" aria-labelledby="whats-new-heading">
-        <h2 id="whats-new-heading">What's new in v0.3.4</h2>
+        <h2 id="whats-new-heading">What's new in v0.4.0</h2>
         <p>
-          The current release is v0.3.4, published 25 November 2026
-          (v0.3.3 was 25 November). <code>pipe --version</code> prints
-          <code>pipe 0.3.4</code>. The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.3.4">v0.3.4 release page</a>
+          The current release is v0.4.0, published 30 November 2026
+          (v0.3.4 was 25 November). <code>pipe --version</code> prints
+          <code>pipe 0.4.0</code>. The
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.4.0">v0.4.0 release page</a>
           has the full notes, and the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
           covers the GUI.
+        </p>
+        <h3 id="whats-new-040">v0.4.0</h3>
+        <p>
+          The Palette lists your own <code>.rexx</code>,
+          <code>.rex</code>, and <code>.py</code> files under
+          <strong>My REXX and Python stages</strong>. Drop one onto
+          the graph the same way as a built-in stage. You can
+          rearrange the GUI panes: drag a tab to another edge, group
+          panes, float them, or auto-hide them.
+          <strong>View → Reset layout</strong> restores the default
+          arrangement.
+        </p>
+        <p>
+          The <code>http</code> stage fetches a web page. The new HTML
+          stages <code>untag</code>, <code>htmldecode</code>,
+          <code>htmlencode</code>, and <code>htmltable</code> strip
+          tags, convert character references, and turn a table into
+          records. The
+          <a href="#featured">Wikipedia population example</a>
+          fetches the U.S. states table and prints the ten largest.
         </p>
         <h3 id="whats-new-034">v0.3.4</h3>
         <p>
@@ -738,16 +820,16 @@ for rec in p.records():
             catalog run today, some with documented limits. JSON and CSV sit
             beside that catalog. REXX pipeline commands are 23 complete and
             3 limited.
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/STATUS.md">What Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/STATUS.md">What Portable Pipelines can do today</a>
             lists every stage.
           </li>
           <li>
             Stable download names. Each archive is uploaded under its
             versioned name
-            (<code>pipe-windows-x64-v0.3.4.zip</code>,
-            <code>pipe-linux-x86_64-v0.3.4.tar.gz</code>,
-            <code>pipe-macos-arm64-v0.3.4.tar.gz</code>,
-            <code>pipe-macos-x86_64-v0.3.4.tar.gz</code>)
+            (<code>pipe-windows-x64-v0.4.0.zip</code>,
+            <code>pipe-linux-x86_64-v0.4.0.tar.gz</code>,
+            <code>pipe-macos-arm64-v0.4.0.tar.gz</code>,
+            <code>pipe-macos-x86_64-v0.4.0.tar.gz</code>)
             and again under a name with no version
             (<code>pipe-windows-x64.zip</code> and the rest). Each has a
             matching <code>.sha256</code> file.
@@ -758,13 +840,13 @@ for rec in p.records():
       <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install</h2>
         <p>
-          The current release is v0.3.4. Portable Pipelines runs on Windows,
+          The current release is v0.4.0. Portable Pipelines runs on Windows,
           macOS, and Linux. Each download has <code>pipe</code> and
           <code>pipe-gui</code>, the <code>examples</code> directory with a
           guided tour, the public <code>docs/</code> folder, and the Python
           helper package that <code>.py</code> stages use, so you do not
           have to set <code>PYTHONPATH</code> yourself. These links always
-          fetch the current release (v0.3.4), so a bookmark stays current. Each
+          fetch the current release (v0.4.0), so a bookmark stays current. Each
           archive has a matching <code>.sha256</code> file that names that
           same archive, so you can check the download.
         </p>
@@ -795,34 +877,34 @@ for rec in p.records():
           </li>
         </ul>
         <p>
-          The same files for v0.3.4 are also published with the version in
+          The same files for v0.4.0 are also published with the version in
           the name:
         </p>
         <ul>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-windows-x64-v0.3.4.zip">pipe-windows-x64-v0.3.4.zip</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-windows-x64-v0.4.0.zip">pipe-windows-x64-v0.4.0.zip</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-windows-x64-v0.3.4.zip.sha256">pipe-windows-x64-v0.3.4.zip.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-windows-x64-v0.4.0.zip.sha256">pipe-windows-x64-v0.4.0.zip.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-linux-x86_64-v0.3.4.tar.gz">pipe-linux-x86_64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-linux-x86_64-v0.4.0.tar.gz">pipe-linux-x86_64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-linux-x86_64-v0.3.4.tar.gz.sha256">pipe-linux-x86_64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-linux-x86_64-v0.4.0.tar.gz.sha256">pipe-linux-x86_64-v0.4.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-arm64-v0.3.4.tar.gz">pipe-macos-arm64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-arm64-v0.4.0.tar.gz">pipe-macos-arm64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-arm64-v0.3.4.tar.gz.sha256">pipe-macos-arm64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-arm64-v0.4.0.tar.gz.sha256">pipe-macos-arm64-v0.4.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-x86_64-v0.3.4.tar.gz">pipe-macos-x86_64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-x86_64-v0.4.0.tar.gz">pipe-macos-x86_64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-x86_64-v0.3.4.tar.gz.sha256">pipe-macos-x86_64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-x86_64-v0.4.0.tar.gz.sha256">pipe-macos-x86_64-v0.4.0.tar.gz.sha256</a>.
           </li>
         </ul>
         <p>
           You can still open the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.3.4">v0.3.4 release</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.4.0">v0.4.0 release</a>
           page if you would rather choose a file there.
         </p>
 
@@ -931,7 +1013,7 @@ sh ./examples/run-examples.sh</span></code></pre>
           <li>
             To check which version you have, run <code>pipe --version</code>
             (<code>.\pipe.exe --version</code> on Windows). It prints
-            <code>pipe 0.3.4</code>.
+            <code>pipe 0.4.0</code>.
           </li>
           <li>
             To run <code>pipe</code> from any directory, add its folder to your
@@ -939,11 +1021,11 @@ sh ./examples/run-examples.sh</span></code></pre>
           </li>
           <li>
             The
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/examples/README.md">examples tour</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/examples/README.md">examples tour</a>
             has more pipelines to copy and paste,
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/STATUS.md">what Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/STATUS.md">what Portable Pipelines can do today</a>
             lists every stage you can run, and the
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
             covers <code>pipe --gui</code>.
           </li>
         </ul>
