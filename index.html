@@ -341,11 +341,11 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
         <h2 id="featured-heading">Featured example</h2>
         <p>
           Wikipedia publishes a table of U.S. states and territories by
-          population. This pipeline fetches that page, keeps the first
-          table, and lines up the ten largest states. It uses the
-          <code>http</code> stage and the new <code>untag</code> and
-          <code>htmldecode</code> stages. This pipeline needs v0.4.0, or
-          a build from master until that release. The full walkthrough is
+          population. This pipeline fetches that page, turns the first
+          table into one record per row, and lines up the ten largest
+          states. It uses the <code>http</code> stage and the new
+          <code>htmltable</code> stage. This pipeline needs v0.4.0, or a
+          build from master until that release. The full walkthrough is
           in the
           <a href="https://github.com/portable-pipelines/portable-pipelines/tree/master/examples/wikipedia-population">wikipedia-population</a>
           example.
@@ -371,7 +371,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
               <span></span><span></span><span></span>
               <em>pipe</em>
             </div>
-            <pre class="term-body term-keep"><code><span class="cmd">pipe "http get https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population lines | frtarget locate ,&lt;table, | totarget locate ,&lt;/table&gt;, | change ,&lt;tr,~&lt;tr, | change ,&lt;td,@&lt;td, | change ,&lt;th,@&lt;th, | untag | htmldecode blank | join * | split ~ | zone 2.1 verify /0123456789/ | take 10 | spec fieldseparator @ field 2 1.4 right field 3 strip 7 field 4 23.12 right field 5 37.12 right field 6 50.5 right | preface strliteral /Rank  State              2025 est.   2020 census Seats/ | console"</span></code></pre>
+            <pre class="term-body term-keep"><code><span class="cmd">pipe "http get https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population lines | htmltable | zone 1.1 verify /0123456789/ | take 10 | spec fieldseparator tab field 1 1.4 right field 2 strip 7 field 3 23.12 right field 4 37.12 right field 5 50.5 right | preface strliteral /Rank  State              2025 est.   2020 census Seats/ | console"</span></code></pre>
             <pre class="term-out term-tabular"><code>Rank  State              2025 est.   2020 census Seats
    1  California        39,355,309    39,538,223    52
    2  Texas             31,709,821    29,145,505    38
@@ -387,15 +387,12 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
           <p class="example-note">
             A short walk through the stages:
             <code>http get</code> fetches the page.
-            <code>frtarget</code> and <code>totarget</code> keep the first
-            table. The <code>change</code> stages mark each row with
-            <code>~</code> and each cell with <code>@</code>.
-            <code>untag</code> removes the HTML tags.
-            <code>htmldecode</code> turns entities like
-            <code>&amp;amp;</code> into characters.
-            <code>join</code> and <code>split</code> rebuild one record
-            per row. <code>zone verify</code> keeps rows whose rank is a
-            number. <code>take 10</code> keeps the top ten.
+            <code>htmltable</code> reads the first table on the page and
+            writes one record per row with a tab between cells, with the
+            tags removed and characters like <code>&amp;amp;</code> turned
+            back into text. <code>zone 1.1 verify</code> keeps the rows
+            whose rank is a number, which are the 50 states.
+            <code>take 10</code> keeps the top ten.
             <code>spec</code> lines up the columns.
             <code>preface</code> adds the heading.
           </p>
