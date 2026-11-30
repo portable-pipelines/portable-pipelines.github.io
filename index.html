@@ -68,9 +68,9 @@
         do not have to know about each other.
       </p>
       <p>
-        The current release is v0.3.4. Run <code>pipe --gui</code> from the
+        The current release is v0.4.0. Run <code>pipe --gui</code> from the
         unpacked download to open the native GUI. See
-        <a href="#whats-new">What's new in v0.3.4</a>.
+        <a href="#whats-new">What's new in v0.4.0</a>.
       </p>
 
       <section id="gui" aria-labelledby="gui-heading">
@@ -216,7 +216,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
         </div>
         <p>
           The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
           has a tutorial, walkthroughs, and a reference.
         </p>
       </section>
@@ -344,10 +344,9 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
           population. This pipeline fetches that page, turns the first
           table into one record per row, and lines up the ten largest
           states. It uses the <code>http</code> stage and the new
-          <code>htmltable</code> stage. This pipeline needs v0.4.0, or a
-          build from master until that release. The full walkthrough is
-          in the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/master/examples/wikipedia-population">wikipedia-population</a>
+          <code>htmltable</code> stage. This pipeline needs v0.4.0 or
+          later. The full walkthrough is in the
+          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.4.0/examples/wikipedia-population">wikipedia-population</a>
           example.
         </p>
 
@@ -626,15 +625,35 @@ for rec in p.records():
       </section>
 
       <section id="whats-new" aria-labelledby="whats-new-heading">
-        <h2 id="whats-new-heading">What's new in v0.3.4</h2>
+        <h2 id="whats-new-heading">What's new in v0.4.0</h2>
         <p>
-          The current release is v0.3.4, published 25 November 2026
-          (v0.3.3 was 25 November). <code>pipe --version</code> prints
-          <code>pipe 0.3.4</code>. The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.3.4">v0.3.4 release page</a>
+          The current release is v0.4.0, published 30 November 2026
+          (v0.3.4 was 25 November). <code>pipe --version</code> prints
+          <code>pipe 0.4.0</code>. The
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.4.0">v0.4.0 release page</a>
           has the full notes, and the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
           covers the GUI.
+        </p>
+        <h3 id="whats-new-040">v0.4.0</h3>
+        <p>
+          The Palette lists your own <code>.rexx</code>,
+          <code>.rex</code>, and <code>.py</code> files under
+          <strong>My REXX and Python stages</strong>. Drop one onto
+          the graph the same way as a built-in stage. You can
+          rearrange the GUI panes: drag a tab to another edge, group
+          panes, float them, or auto-hide them.
+          <strong>View → Reset layout</strong> restores the default
+          arrangement.
+        </p>
+        <p>
+          The <code>http</code> stage fetches a web page. The new HTML
+          stages <code>untag</code>, <code>htmldecode</code>,
+          <code>htmlencode</code>, and <code>htmltable</code> strip
+          tags, convert character references, and turn a table into
+          records. The
+          <a href="#featured">Wikipedia population example</a>
+          fetches the U.S. states table and prints the ten largest.
         </p>
         <h3 id="whats-new-034">v0.3.4</h3>
         <p>
@@ -801,16 +820,16 @@ for rec in p.records():
             catalog run today, some with documented limits. JSON and CSV sit
             beside that catalog. REXX pipeline commands are 23 complete and
             3 limited.
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/STATUS.md">What Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/STATUS.md">What Portable Pipelines can do today</a>
             lists every stage.
           </li>
           <li>
             Stable download names. Each archive is uploaded under its
             versioned name
-            (<code>pipe-windows-x64-v0.3.4.zip</code>,
-            <code>pipe-linux-x86_64-v0.3.4.tar.gz</code>,
-            <code>pipe-macos-arm64-v0.3.4.tar.gz</code>,
-            <code>pipe-macos-x86_64-v0.3.4.tar.gz</code>)
+            (<code>pipe-windows-x64-v0.4.0.zip</code>,
+            <code>pipe-linux-x86_64-v0.4.0.tar.gz</code>,
+            <code>pipe-macos-arm64-v0.4.0.tar.gz</code>,
+            <code>pipe-macos-x86_64-v0.4.0.tar.gz</code>)
             and again under a name with no version
             (<code>pipe-windows-x64.zip</code> and the rest). Each has a
             matching <code>.sha256</code> file.
@@ -821,13 +840,13 @@ for rec in p.records():
       <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install</h2>
         <p>
-          The current release is v0.3.4. Portable Pipelines runs on Windows,
+          The current release is v0.4.0. Portable Pipelines runs on Windows,
           macOS, and Linux. Each download has <code>pipe</code> and
           <code>pipe-gui</code>, the <code>examples</code> directory with a
           guided tour, the public <code>docs/</code> folder, and the Python
           helper package that <code>.py</code> stages use, so you do not
           have to set <code>PYTHONPATH</code> yourself. These links always
-          fetch the current release (v0.3.4), so a bookmark stays current. Each
+          fetch the current release (v0.4.0), so a bookmark stays current. Each
           archive has a matching <code>.sha256</code> file that names that
           same archive, so you can check the download.
         </p>
@@ -858,34 +877,34 @@ for rec in p.records():
           </li>
         </ul>
         <p>
-          The same files for v0.3.4 are also published with the version in
+          The same files for v0.4.0 are also published with the version in
           the name:
         </p>
         <ul>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-windows-x64-v0.3.4.zip">pipe-windows-x64-v0.3.4.zip</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-windows-x64-v0.4.0.zip">pipe-windows-x64-v0.4.0.zip</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-windows-x64-v0.3.4.zip.sha256">pipe-windows-x64-v0.3.4.zip.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-windows-x64-v0.4.0.zip.sha256">pipe-windows-x64-v0.4.0.zip.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-linux-x86_64-v0.3.4.tar.gz">pipe-linux-x86_64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-linux-x86_64-v0.4.0.tar.gz">pipe-linux-x86_64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-linux-x86_64-v0.3.4.tar.gz.sha256">pipe-linux-x86_64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-linux-x86_64-v0.4.0.tar.gz.sha256">pipe-linux-x86_64-v0.4.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-arm64-v0.3.4.tar.gz">pipe-macos-arm64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-arm64-v0.4.0.tar.gz">pipe-macos-arm64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-arm64-v0.3.4.tar.gz.sha256">pipe-macos-arm64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-arm64-v0.4.0.tar.gz.sha256">pipe-macos-arm64-v0.4.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-x86_64-v0.3.4.tar.gz">pipe-macos-x86_64-v0.3.4.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-x86_64-v0.4.0.tar.gz">pipe-macos-x86_64-v0.4.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.3.4/pipe-macos-x86_64-v0.3.4.tar.gz.sha256">pipe-macos-x86_64-v0.3.4.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.4.0/pipe-macos-x86_64-v0.4.0.tar.gz.sha256">pipe-macos-x86_64-v0.4.0.tar.gz.sha256</a>.
           </li>
         </ul>
         <p>
           You can still open the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.3.4">v0.3.4 release</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.4.0">v0.4.0 release</a>
           page if you would rather choose a file there.
         </p>
 
@@ -994,7 +1013,7 @@ sh ./examples/run-examples.sh</span></code></pre>
           <li>
             To check which version you have, run <code>pipe --version</code>
             (<code>.\pipe.exe --version</code> on Windows). It prints
-            <code>pipe 0.3.4</code>.
+            <code>pipe 0.4.0</code>.
           </li>
           <li>
             To run <code>pipe</code> from any directory, add its folder to your
@@ -1002,11 +1021,11 @@ sh ./examples/run-examples.sh</span></code></pre>
           </li>
           <li>
             The
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/examples/README.md">examples tour</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/examples/README.md">examples tour</a>
             has more pipelines to copy and paste,
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/STATUS.md">what Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/STATUS.md">what Portable Pipelines can do today</a>
             lists every stage you can run, and the
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.3.4/docs/gui.md">GUI guide</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.4.0/docs/gui.md">GUI guide</a>
             covers <code>pipe --gui</code>.
           </li>
         </ul>
