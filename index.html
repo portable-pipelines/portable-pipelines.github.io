@@ -68,9 +68,9 @@
         do not have to know about each other.
       </p>
       <p>
-        The current release is v0.5.0. Run <code>pipe --gui</code> from the
+        The current release is v0.6.0. Run <code>pipe --gui</code> from the
         unpacked download to open the native GUI. See
-        <a href="#whats-new">What's new in v0.5.0</a>.
+        <a href="#whats-new">What's new in v0.6.0</a>.
       </p>
 
       <section id="gui" aria-labelledby="gui-heading">
@@ -216,7 +216,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
         </div>
         <p>
           The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
           has a tutorial, walkthroughs, and a reference.
         </p>
       </section>
@@ -299,12 +299,13 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
             pipeline (<code>runpipe</code>, <code>preface</code>).
           </li>
           <li>
-            You can work with JSON and CSV by field name. A range such as
+            You can work with JSON, CSV, Parquet, Arrow, SQLite, Excel,
+            and Google Sheets by field name. A range such as
             <code>$qty</code>, or a path into a nested document, names the
             value you want, so you do not have to count columns. You can
             split an array into one record for each element, look records
-            up by a named field, and write the result back out as JSON or
-            CSV.
+            up by a named field, and write the result back out as JSON,
+            CSV, Parquet, Arrow, SQLite, Excel, or a Google spreadsheet.
           </li>
           <li>
             File stages take an ordinary host path, not a CMS file ID of the
@@ -346,7 +347,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
           states. It uses the <code>http</code> stage and the new
           <code>htmltable</code> stage. This pipeline needs v0.4.0 or
           later. The full walkthrough is in the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.5.0/examples/wikipedia-population">wikipedia-population</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.6.0/examples/wikipedia-population">wikipedia-population</a>
           example.
         </p>
 
@@ -423,6 +424,65 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
             <pre class="term-body"><code><span class="cmd">pipe "&lt; examples/lines.txt | locate /todo/ | console"</span></code></pre>
             <pre class="term-out"><code>todo: one
 todo: two</code></pre>
+          </div>
+        </figure>
+
+        <figure class="example" id="harbor-street-bakery">
+          <figcaption>
+            Reading an Excel workbook and keeping the large lines
+          </figcaption>
+          <p class="example-note">
+            Harbor Street bakery writes each day's sales into a
+            workbook. This pipeline reads that file with
+            <code>excel</code>, computes
+            <code>$line_total</code> from <code>$qty</code> and
+            <code>$unit_price</code>, and keeps the rows over 25.
+            The same <code>$field</code> paths work after
+            <code>arrow</code>, <code>sqlite</code>, and
+            <code>gsheets</code>. This pipeline needs v0.6.0 or
+            later. The full walkthrough is in
+            <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.6.0/examples/sales-rollup">sales-rollup</a>.
+          </p>
+          <p class="example-note">
+            On Windows, from the folder that contains
+            <code>pipe.exe</code>, this is one double-quoted line in
+            Command Prompt.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: Harbor Street bakery on Windows"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">pipe "excel examples\sales-rollup\sales.xlsx | json add $line_total = $qty * $unit_price | pick $line_total &gt; /25/ | spec $shop 1 / / next $pastry next / / next $line_total next | console"</span></code></pre>
+            <pre class="term-out"><code>Quay Side Almond croissant 60
+Quay Side Pecan bun 32
+Harbor Street Lemon tart 36
+Quay Side Rye loaf 28</code></pre>
+          </div>
+          <p class="example-note">
+            On Linux and macOS, from the unpacked folder, use
+            <code>./pipe</code> and single quotes so
+            <code>$field</code> names reach <code>pipe</code> as
+            those characters.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: Harbor Street bakery on Linux and macOS"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">./pipe 'excel examples/sales-rollup/sales.xlsx | json add $line_total = $qty * $unit_price | pick $line_total &gt; /25/ | spec $shop 1 / / next $pastry next / / next $line_total next | console'</span></code></pre>
+            <pre class="term-out"><code>Quay Side Almond croissant 60
+Quay Side Pecan bun 32
+Harbor Street Lemon tart 36
+Quay Side Rye loaf 28</code></pre>
           </div>
         </figure>
 
@@ -625,15 +685,54 @@ for rec in p.records():
       </section>
 
       <section id="whats-new" aria-labelledby="whats-new-heading">
-        <h2 id="whats-new-heading">What's new in v0.5.0</h2>
+        <h2 id="whats-new-heading">What's new in v0.6.0</h2>
         <p>
-          The current release is v0.5.0, published 3 December 2026
-          (v0.4.1 was 1 December). <code>pipe --version</code> prints
-          <code>pipe 0.5.0</code>. The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.5.0">v0.5.0 release page</a>
+          The current release is v0.6.0, published 26 December 2026
+          (v0.5.0 was 3 December). <code>pipe --version</code> prints
+          <code>pipe 0.6.0</code>. The
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.6.0">v0.6.0 release page</a>
           has the full notes, and the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
           covers the GUI.
+        </p>
+        <h3 id="whats-new-060">v0.6.0</h3>
+        <p>
+          This release adds <code>arrow</code>, <code>sqlite</code>,
+          <code>excel</code>, and <code>gsheets</code> readers and
+          writers, so you can work with Arrow files, SQLite databases,
+          Excel workbooks, and Google spreadsheets the same way you
+          already work with CSV and Parquet: one JSON object per row,
+          then <code>$field</code> in SPEC, PICK, SORT, and the rest.
+        </p>
+        <p>
+          <code>arrow</code> reads an Arrow IPC file or stream, or a
+          folder of part files. Optional <code>$column</code> names
+          keep only those columns. Hive folders such as
+          <code>region=East</code> fill <code>$region</code>.
+          <code>arrow write</code> writes an Arrow IPC file.
+          <code>sqlite</code> reads a table, or runs a SQL string,
+          from a SQLite file. <code>sqlite write</code> writes a
+          table; APPEND is the default, and REPLACE drops and
+          recreates the table so a rerun is repeatable. There is no
+          separate SQLite install; <code>pipe</code> bundles it.
+          <code>excel</code> reads <code>.xlsx</code>,
+          <code>.xls</code>, <code>.xlsb</code>, and
+          <code>.ods</code>. <code>excel write</code> writes
+          <code>.xlsx</code>. <code>gsheets</code> reads a Google
+          spreadsheet. A sheet shared as Anyone with the link can
+          view needs no token. Private sheets, and every write, need
+          <code>TOKEN ENV</code> or <code>KEYFILE</code>.
+        </p>
+        <p>
+          Harbor Street bakery, in
+          <code>examples/sales-rollup/</code>, reads an Excel
+          workbook, keeps the large lines, and writes SQLite and
+          Arrow. The
+          <a href="#harbor-street-bakery">bakery example</a>
+          on this page shows that filter. The GUI lists ARROW,
+          SQLITE, EXCEL, and GSHEETS under Device drivers, next to
+          PARQUET and HTTP. The user page is
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>.
         </p>
         <h3 id="whats-new-050">v0.5.0</h3>
         <p>
@@ -648,7 +747,7 @@ for rec in p.records():
           parse again. A 500,000-row Parquet pipeline on Linux went
           from 2.18 seconds to 0.45 seconds, about 4.9 times as fast.
           The user page is
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/json-and-fields.md">JSON rows, CSV, and Parquet</a>.
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, and Parquet</a>.
         </p>
         <h3 id="whats-new-041">v0.4.1</h3>
         <p>
@@ -845,16 +944,16 @@ for rec in p.records():
             catalog run today, some with documented limits. JSON and CSV sit
             beside that catalog. REXX pipeline commands are 23 complete and
             3 limited.
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/STATUS.md">What Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/STATUS.md">What Portable Pipelines can do today</a>
             lists every stage.
           </li>
           <li>
             Stable download names. Each archive is uploaded under its
             versioned name
-            (<code>pipe-windows-x64-v0.5.0.zip</code>,
-            <code>pipe-linux-x86_64-v0.5.0.tar.gz</code>,
-            <code>pipe-macos-arm64-v0.5.0.tar.gz</code>,
-            <code>pipe-macos-x86_64-v0.5.0.tar.gz</code>)
+            (<code>pipe-windows-x64-v0.6.0.zip</code>,
+            <code>pipe-linux-x86_64-v0.6.0.tar.gz</code>,
+            <code>pipe-macos-arm64-v0.6.0.tar.gz</code>,
+            <code>pipe-macos-x86_64-v0.6.0.tar.gz</code>)
             and again under a name with no version
             (<code>pipe-windows-x64.zip</code> and the rest). Each has a
             matching <code>.sha256</code> file.
@@ -865,13 +964,13 @@ for rec in p.records():
       <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install</h2>
         <p>
-          The current release is v0.5.0. Portable Pipelines runs on Windows,
+          The current release is v0.6.0. Portable Pipelines runs on Windows,
           macOS, and Linux. Each download has <code>pipe</code> and
           <code>pipe-gui</code>, the <code>examples</code> directory with a
           guided tour, the public <code>docs/</code> folder, and the Python
           helper package that <code>.py</code> stages use, so you do not
           have to set <code>PYTHONPATH</code> yourself. These links always
-          fetch the current release (v0.5.0), so a bookmark stays current. Each
+          fetch the current release (v0.6.0), so a bookmark stays current. Each
           archive has a matching <code>.sha256</code> file that names that
           same archive, so you can check the download.
         </p>
@@ -902,34 +1001,34 @@ for rec in p.records():
           </li>
         </ul>
         <p>
-          The same files for v0.5.0 are also published with the version in
+          The same files for v0.6.0 are also published with the version in
           the name:
         </p>
         <ul>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-windows-x64-v0.5.0.zip">pipe-windows-x64-v0.5.0.zip</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-windows-x64-v0.6.0.zip">pipe-windows-x64-v0.6.0.zip</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-windows-x64-v0.5.0.zip.sha256">pipe-windows-x64-v0.5.0.zip.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-windows-x64-v0.6.0.zip.sha256">pipe-windows-x64-v0.6.0.zip.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-linux-x86_64-v0.5.0.tar.gz">pipe-linux-x86_64-v0.5.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-linux-x86_64-v0.6.0.tar.gz">pipe-linux-x86_64-v0.6.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-linux-x86_64-v0.5.0.tar.gz.sha256">pipe-linux-x86_64-v0.5.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-linux-x86_64-v0.6.0.tar.gz.sha256">pipe-linux-x86_64-v0.6.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-macos-arm64-v0.5.0.tar.gz">pipe-macos-arm64-v0.5.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-arm64-v0.6.0.tar.gz">pipe-macos-arm64-v0.6.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-macos-arm64-v0.5.0.tar.gz.sha256">pipe-macos-arm64-v0.5.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-arm64-v0.6.0.tar.gz.sha256">pipe-macos-arm64-v0.6.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-macos-x86_64-v0.5.0.tar.gz">pipe-macos-x86_64-v0.5.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-x86_64-v0.6.0.tar.gz">pipe-macos-x86_64-v0.6.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.5.0/pipe-macos-x86_64-v0.5.0.tar.gz.sha256">pipe-macos-x86_64-v0.5.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-x86_64-v0.6.0.tar.gz.sha256">pipe-macos-x86_64-v0.6.0.tar.gz.sha256</a>.
           </li>
         </ul>
         <p>
           You can still open the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.5.0">v0.5.0 release</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.6.0">v0.6.0 release</a>
           page if you would rather choose a file there.
         </p>
 
@@ -1038,7 +1137,7 @@ sh ./examples/run-examples.sh</span></code></pre>
           <li>
             To check which version you have, run <code>pipe --version</code>
             (<code>.\pipe.exe --version</code> on Windows). It prints
-            <code>pipe 0.5.0</code>.
+            <code>pipe 0.6.0</code>.
           </li>
           <li>
             To run <code>pipe</code> from any directory, add its folder to your
@@ -1046,11 +1145,13 @@ sh ./examples/run-examples.sh</span></code></pre>
           </li>
           <li>
             The
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/examples/README.md">examples tour</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/examples/README.md">examples tour</a>
             has more pipelines to copy and paste,
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/STATUS.md">what Portable Pipelines can do today</a>
-            lists every stage you can run, and the
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.5.0/docs/gui.md">GUI guide</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/STATUS.md">what Portable Pipelines can do today</a>
+            lists every stage you can run,
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>
+            covers the field-path formats, and the
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
             covers <code>pipe --gui</code>.
           </li>
         </ul>
