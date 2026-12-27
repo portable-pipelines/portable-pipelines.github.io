@@ -68,9 +68,9 @@
         do not have to know about each other.
       </p>
       <p>
-        The current release is v0.6.0. Run <code>pipe --gui</code> from the
+        The current release is v0.7.0. Run <code>pipe --gui</code> from the
         unpacked download to open the native GUI. See
-        <a href="#whats-new">What's new in v0.6.0</a>.
+        <a href="#whats-new">What's new in v0.7.0</a>.
       </p>
 
       <section id="gui" aria-labelledby="gui-heading">
@@ -216,7 +216,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
         </div>
         <p>
           The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/gui.md">GUI guide</a>
           has a tutorial, walkthroughs, and a reference.
         </p>
       </section>
@@ -299,6 +299,19 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
             pipeline (<code>runpipe</code>, <code>preface</code>).
           </li>
           <li>
+            The <code>llm</code> stage talks to a language model the same
+            way <code>http</code> fetches a URL. Name a provider and a
+            model with a colon: OpenAI, Azure OpenAI, Ollama, or
+            OpenRouter. As the first stage it makes one call and writes
+            the reply as records. Later in a pipeline it makes one call
+            per record, filling the prompt from
+            <code>{$review_text}</code> or another <code>$field</code>.
+            <code>into $sentiment</code> keeps the original object and
+            adds the reply as that field. A literal key on the command
+            line is rejected. Key values never appear in messages, the
+            trace, or the GUI Records pane.
+          </li>
+          <li>
             You can work with JSON, CSV, Parquet, Arrow, SQLite, Excel,
             and Google Sheets by field name. A range such as
             <code>$qty</code>, or a path into a nested document, names the
@@ -347,7 +360,7 @@ pipe --gui examples\marina\to-csv.pipe</span></code></pre>
           states. It uses the <code>http</code> stage and the new
           <code>htmltable</code> stage. This pipeline needs v0.4.0 or
           later. The full walkthrough is in the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.6.0/examples/wikipedia-population">wikipedia-population</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.7.0/examples/wikipedia-population">wikipedia-population</a>
           example.
         </p>
 
@@ -441,7 +454,7 @@ todo: two</code></pre>
             <code>arrow</code>, <code>sqlite</code>, and
             <code>gsheets</code>. This pipeline needs v0.6.0 or
             later. The full walkthrough is in
-            <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.6.0/examples/sales-rollup">sales-rollup</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/tree/v0.7.0/examples/sales-rollup">sales-rollup</a>.
           </p>
           <p class="example-note">
             On Windows, from the folder that contains
@@ -483,6 +496,124 @@ Quay Side Rye loaf 28</code></pre>
 Quay Side Pecan bun 32
 Harbor Street Lemon tart 36
 Quay Side Rye loaf 28</code></pre>
+          </div>
+        </figure>
+
+        <figure class="example" id="llm-customers">
+          <figcaption>
+            Asking a language model for JSON records
+          </figcaption>
+          <p class="example-note">
+            The <code>llm</code> stage sends a prompt to an
+            OpenAI-compatible language model. This first-stage pipeline
+            asks Ollama for five fictional customers and writes one JSON
+            object per line. Ollama talks to your machine by default and
+            needs no key. OpenAI, Azure OpenAI, and OpenRouter work the
+            same way: a provider, a colon, and a model. This pipeline
+            needs v0.7.0 or later, and a model
+            running locally. A live model writes its own customers; the
+            numbers below are a sample of the shape.
+          </p>
+          <p class="example-note">
+            On Windows, from the folder that contains
+            <code>pipe.exe</code>, this is one double-quoted line in
+            Command Prompt.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: LLM customers on Windows"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">pipe "llm ollama:llama3.2 /List five fictional customers with city and total/ json | console"</span></code></pre>
+            <pre class="term-out"><code>{"customer":"Ann Hale","city":"Boston","total":128.5}
+{"customer":"Ben Okada","city":"Denver","total":64}
+{"customer":"Cam Ruiz","city":"Austin","total":210}
+{"customer":"Drew Patel","city":"Seattle","total":95.25}
+{"customer":"Eve Nwosu","city":"Chicago","total":176}</code></pre>
+          </div>
+          <p class="example-note">
+            On Linux and macOS, from the unpacked folder, use
+            <code>./pipe</code> and single quotes.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: LLM customers on Linux and macOS"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">./pipe 'llm ollama:llama3.2 /List five fictional customers with city and total/ json | console'</span></code></pre>
+            <pre class="term-out"><code>{"customer":"Ann Hale","city":"Boston","total":128.5}
+{"customer":"Ben Okada","city":"Denver","total":64}
+{"customer":"Cam Ruiz","city":"Austin","total":210}
+{"customer":"Drew Patel","city":"Seattle","total":95.25}
+{"customer":"Eve Nwosu","city":"Chicago","total":176}</code></pre>
+          </div>
+        </figure>
+
+        <figure class="example" id="llm-reviews">
+          <figcaption>
+            Rating each review and keeping the original fields
+          </figcaption>
+          <p class="example-note">
+            <code>examples/reviews.csv</code> has the review text and a
+            star rating. This pipeline reads those rows, asks Azure
+            OpenAI for a short sentiment label, and keeps the original
+            fields. <code>{$review_text}</code> fills the prompt.
+            <code>into $sentiment</code> adds the reply as a new field.
+            The same idea works with OpenAI, Ollama, and OpenRouter.
+            OpenRouter keeps the slash in the model id, for example
+            <code>openrouter:anthropic/claude-sonnet-4</code>, and
+            reads <code>OPENROUTER_API_KEY</code>. This pipeline
+            needs v0.7.0 or later. The sentiments below are a sample
+            of the shape of the output.
+          </p>
+          <p class="example-note">
+            On Windows, from the folder that contains
+            <code>pipe.exe</code>, set the key and endpoint, then run
+            one double-quoted line in Command Prompt.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: LLM reviews on Windows"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">set AZURE_OPENAI_API_KEY=paste-the-key-here
+set AZURE_OPENAI_ENDPOINT=https://myres.openai.azure.com
+pipe "&lt; examples\reviews.csv | csv | llm azure:my-deployment /Rate the sentiment of this review: {$review_text}/ into $sentiment | console"</span></code></pre>
+            <pre class="term-out"><code>{"review_text":"The marina office was helpful and the slip was clean","stars":5,"sentiment":"positive"}
+{"review_text":"The fuel dock ran out of diesel on Saturday","stars":2,"sentiment":"negative"}</code></pre>
+          </div>
+          <p class="example-note">
+            On Linux and macOS, from the unpacked folder, use
+            <code>./pipe</code> and single quotes so
+            <code>$field</code> names reach <code>pipe</code> as
+            those characters.
+          </p>
+          <div
+            class="term"
+            role="group"
+            aria-label="Terminal: LLM reviews on Linux and macOS"
+          >
+            <div class="term-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>pipe</em>
+            </div>
+            <pre class="term-body term-keep"><code><span class="cmd">export AZURE_OPENAI_API_KEY=paste-the-key-here
+export AZURE_OPENAI_ENDPOINT=https://myres.openai.azure.com
+./pipe '&lt; examples/reviews.csv | csv | llm azure:my-deployment /Rate the sentiment of this review: {$review_text}/ into $sentiment | console'</span></code></pre>
+            <pre class="term-out"><code>{"review_text":"The marina office was helpful and the slip was clean","stars":5,"sentiment":"positive"}
+{"review_text":"The fuel dock ran out of diesel on Saturday","stars":2,"sentiment":"negative"}</code></pre>
           </div>
         </figure>
 
@@ -685,15 +816,76 @@ for rec in p.records():
       </section>
 
       <section id="whats-new" aria-labelledby="whats-new-heading">
-        <h2 id="whats-new-heading">What's new in v0.6.0</h2>
+        <h2 id="whats-new-heading">What's new in v0.7.0</h2>
         <p>
-          The current release is v0.6.0, published 26 December 2026
-          (v0.5.0 was 3 December). <code>pipe --version</code> prints
-          <code>pipe 0.6.0</code>. The
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.6.0">v0.6.0 release page</a>
+          The current release is v0.7.0, published 27 December 2026
+          (v0.6.0 was 26 December). <code>pipe --version</code> prints
+          <code>pipe 0.7.0</code>. The
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.7.0">v0.7.0 release page</a>
           has the full notes, and the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/gui.md">GUI guide</a>
           covers the GUI.
+        </p>
+        <h3 id="whats-new-070">v0.7.0</h3>
+        <p>
+          This release adds the <code>llm</code> stage, so you can send
+          a prompt to an OpenAI-compatible language model from a
+          pipeline, the same way <code>http</code> fetches a URL. The
+          providers are OpenAI, Azure OpenAI, Ollama, and OpenRouter.
+          Name a provider and a model with a colon, then a delimited
+          prompt. OpenAI is <code>openai:</code> plus the model, and
+          reads <code>OPENAI_API_KEY</code>. Azure OpenAI is
+          <code>azure:</code> plus the deployment, and reads
+          <code>AZURE_OPENAI_API_KEY</code> plus
+          <code>AZURE_OPENAI_ENDPOINT</code>. Ollama is
+          <code>ollama:</code> plus the model, talks to your machine
+          by default, and needs no key. OpenRouter is
+          <code>openrouter:</code> plus the model, and reads
+          <code>OPENROUTER_API_KEY</code>. The split is on the first
+          colon, so an Ollama tag such as
+          <code>llama3.2:latest</code> stays part of the model name,
+          and an OpenRouter id such as
+          <code>anthropic/claude-sonnet-4</code> stays part of the
+          model name too.
+        </p>
+        <p>
+          As the first stage, <code>llm</code> makes one call and
+          writes the reply as one record per line. With
+          <code>json</code>, it asks the model for a list of objects
+          and writes one record per object. The
+          <a href="#llm-customers">customers example</a>
+          on this page shows that shape. Later in a pipeline it makes
+          one call per input record. <code>{$review_text}</code> and
+          <code>{record}</code> fill the prompt.
+          <code>into $sentiment</code> keeps the original JSON object
+          and adds the reply as that field. The
+          <a href="#llm-reviews">reviews example</a>
+          rates each row that way. A literal key on the command line
+          is rejected. Key values never appear in messages, the
+          trace, or the GUI Records pane.
+        </p>
+        <p>
+          The GUI lists LLM under Device drivers, next to HTTP. Drop
+          it at the start of a graph to make one call, or after
+          another stage to call once per record. Opening the graph
+          does not call a model; Step and Run do. Successful replies
+          go to the primary output. Failures go to the secondary
+          output when that connection is used.
+        </p>
+        <p>
+          Authenticated Google Sheets calls no longer send your token
+          or service-account key to a host taken from the spreadsheet
+          URL. Credentials go to Google's Sheets API, or to
+          <code>PIPE_GSHEETS_API_BASE</code> when that variable is
+          set. Public unauthenticated CSV export is unchanged. When
+          <code>http</code> or <code>llm</code> follows a redirect,
+          credential headers stay only when the next URL has the same
+          origin. A redirect to another host, or from HTTPS to HTTP,
+          drops those headers, so the secret stays with the host you
+          named. A few lockfile crates were updated for published
+          security issues. That does not change how you run
+          <code>pipe</code>. The user page is
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/outside-world.md">Talking to the outside world</a>.
         </p>
         <h3 id="whats-new-060">v0.6.0</h3>
         <p>
@@ -732,7 +924,7 @@ for rec in p.records():
           on this page shows that filter. The GUI lists ARROW,
           SQLITE, EXCEL, and GSHEETS under Device drivers, next to
           PARQUET and HTTP. The user page is
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>.
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>.
         </p>
         <h3 id="whats-new-050">v0.5.0</h3>
         <p>
@@ -747,7 +939,7 @@ for rec in p.records():
           parse again. A 500,000-row Parquet pipeline on Linux went
           from 2.18 seconds to 0.45 seconds, about 4.9 times as fast.
           The user page is
-          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, and Parquet</a>.
+          <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/json-and-fields.md">JSON rows, CSV, and Parquet</a>.
         </p>
         <h3 id="whats-new-041">v0.4.1</h3>
         <p>
@@ -944,16 +1136,16 @@ for rec in p.records():
             catalog run today, some with documented limits. JSON and CSV sit
             beside that catalog. REXX pipeline commands are 23 complete and
             3 limited.
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/STATUS.md">What Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/STATUS.md">What Portable Pipelines can do today</a>
             lists every stage.
           </li>
           <li>
             Stable download names. Each archive is uploaded under its
             versioned name
-            (<code>pipe-windows-x64-v0.6.0.zip</code>,
-            <code>pipe-linux-x86_64-v0.6.0.tar.gz</code>,
-            <code>pipe-macos-arm64-v0.6.0.tar.gz</code>,
-            <code>pipe-macos-x86_64-v0.6.0.tar.gz</code>)
+            (<code>pipe-windows-x64-v0.7.0.zip</code>,
+            <code>pipe-linux-x86_64-v0.7.0.tar.gz</code>,
+            <code>pipe-macos-arm64-v0.7.0.tar.gz</code>,
+            <code>pipe-macos-x86_64-v0.7.0.tar.gz</code>)
             and again under a name with no version
             (<code>pipe-windows-x64.zip</code> and the rest). Each has a
             matching <code>.sha256</code> file.
@@ -964,13 +1156,13 @@ for rec in p.records():
       <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install</h2>
         <p>
-          The current release is v0.6.0. Portable Pipelines runs on Windows,
+          The current release is v0.7.0. Portable Pipelines runs on Windows,
           macOS, and Linux. Each download has <code>pipe</code> and
           <code>pipe-gui</code>, the <code>examples</code> directory with a
           guided tour, the public <code>docs/</code> folder, and the Python
           helper package that <code>.py</code> stages use, so you do not
           have to set <code>PYTHONPATH</code> yourself. These links always
-          fetch the current release (v0.6.0), so a bookmark stays current. Each
+          fetch the current release (v0.7.0), so a bookmark stays current. Each
           archive has a matching <code>.sha256</code> file that names that
           same archive, so you can check the download.
         </p>
@@ -1001,34 +1193,34 @@ for rec in p.records():
           </li>
         </ul>
         <p>
-          The same files for v0.6.0 are also published with the version in
+          The same files for v0.7.0 are also published with the version in
           the name:
         </p>
         <ul>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-windows-x64-v0.6.0.zip">pipe-windows-x64-v0.6.0.zip</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-windows-x64-v0.7.0.zip">pipe-windows-x64-v0.7.0.zip</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-windows-x64-v0.6.0.zip.sha256">pipe-windows-x64-v0.6.0.zip.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-windows-x64-v0.7.0.zip.sha256">pipe-windows-x64-v0.7.0.zip.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-linux-x86_64-v0.6.0.tar.gz">pipe-linux-x86_64-v0.6.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-linux-x86_64-v0.7.0.tar.gz">pipe-linux-x86_64-v0.7.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-linux-x86_64-v0.6.0.tar.gz.sha256">pipe-linux-x86_64-v0.6.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-linux-x86_64-v0.7.0.tar.gz.sha256">pipe-linux-x86_64-v0.7.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-arm64-v0.6.0.tar.gz">pipe-macos-arm64-v0.6.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-macos-arm64-v0.7.0.tar.gz">pipe-macos-arm64-v0.7.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-arm64-v0.6.0.tar.gz.sha256">pipe-macos-arm64-v0.6.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-macos-arm64-v0.7.0.tar.gz.sha256">pipe-macos-arm64-v0.7.0.tar.gz.sha256</a>.
           </li>
           <li>
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-x86_64-v0.6.0.tar.gz">pipe-macos-x86_64-v0.6.0.tar.gz</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-macos-x86_64-v0.7.0.tar.gz">pipe-macos-x86_64-v0.7.0.tar.gz</a>
             and
-            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.6.0/pipe-macos-x86_64-v0.6.0.tar.gz.sha256">pipe-macos-x86_64-v0.6.0.tar.gz.sha256</a>.
+            <a href="https://github.com/portable-pipelines/portable-pipelines/releases/download/v0.7.0/pipe-macos-x86_64-v0.7.0.tar.gz.sha256">pipe-macos-x86_64-v0.7.0.tar.gz.sha256</a>.
           </li>
         </ul>
         <p>
           You can still open the
-          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.6.0">v0.6.0 release</a>
+          <a href="https://github.com/portable-pipelines/portable-pipelines/releases/tag/v0.7.0">v0.7.0 release</a>
           page if you would rather choose a file there.
         </p>
 
@@ -1137,7 +1329,7 @@ sh ./examples/run-examples.sh</span></code></pre>
           <li>
             To check which version you have, run <code>pipe --version</code>
             (<code>.\pipe.exe --version</code> on Windows). It prints
-            <code>pipe 0.6.0</code>.
+            <code>pipe 0.7.0</code>.
           </li>
           <li>
             To run <code>pipe</code> from any directory, add its folder to your
@@ -1145,13 +1337,15 @@ sh ./examples/run-examples.sh</span></code></pre>
           </li>
           <li>
             The
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/examples/README.md">examples tour</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/examples/README.md">examples tour</a>
             has more pipelines to copy and paste,
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/STATUS.md">what Portable Pipelines can do today</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/STATUS.md">what Portable Pipelines can do today</a>
             lists every stage you can run,
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>
-            covers the field-path formats, and the
-            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.6.0/docs/gui.md">GUI guide</a>
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/json-and-fields.md">JSON rows, CSV, Parquet, Arrow, SQLite, Excel, and Google Sheets</a>
+            covers the field-path formats,
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/outside-world.md">talking to the outside world</a>
+            covers <code>http</code> and <code>llm</code>, and the
+            <a href="https://github.com/portable-pipelines/portable-pipelines/blob/v0.7.0/docs/gui.md">GUI guide</a>
             covers <code>pipe --gui</code>.
           </li>
         </ul>
